@@ -42,7 +42,7 @@ export const UNITS = [
 
   { id: 'stage', titre: 'Mon stage à bord', emoji: '⚓',
     coutume: { titre: 'La hiérarchie', texte: "À bord on respecte beaucoup la hiérarchie : on dit « Kapten » au capitaine et « Encik » ou « Tuan » aux chefs. On demande avant d'agir, et un « terima kasih » après chaque aide fait toujours plaisir." },
-    words: [['Kapten', 'Capitaine'], ['Anak kapal', "Membre d'équipage"], ['Dek', 'Pont'], ['Enjin', 'Moteur'], ['Tali', 'Corde'], ['Sauh', 'Ancre'], ['Haluan', 'Proue (avant)'], ['Buritan', 'Poupe (arrière)'], ['Layar', 'Voile'], ['Bahaya', 'Danger'], ['Hati-hati!', 'Attention !'], ['Kerja', 'Travail']],
+    words: [['Kapten', 'Capitaine'], ['Anak kapal', "Membre d'équipage"], ['Dek', 'Pont (du bateau)'], ['Enjin', 'Moteur'], ['Tali', 'Corde'], ['Sauh', 'Ancre'], ['Haluan', 'Proue (avant)'], ['Buritan', 'Poupe (arrière)'], ['Layar', 'Voile'], ['Bahaya', 'Danger'], ['Hati-hati!', 'Attention !'], ['Kerja', 'Travail']],
     phrases: [['Saya pelatih baru', 'Je suis la nouvelle stagiaire'], ['Boleh tolong saya?', "Tu peux m'aider ?"], ['Saya tidak faham', 'Je ne comprends pas'], ['Cakap perlahan sikit', 'Parle un peu plus lentement']] },
 
   { id: 'directions', titre: 'Les directions', emoji: '🧭',
@@ -60,6 +60,11 @@ export const UNITS = [
     words: [['Pasar', 'Marché'], ['Pasar malam', 'Marché de nuit'], ['Besar', 'Grand'], ['Kecil', 'Petit'], ['Merah', 'Rouge'], ['Biru', 'Bleu'], ['Hijau', 'Vert'], ['Kuning', 'Jaune'], ['Putih', 'Blanc'], ['Hitam', 'Noir'], ['Baju', 'Vêtement'], ['Kasut', 'Chaussures']],
     phrases: [['Saya mahu baju biru', 'Je veux le vêtement bleu'], ['Ada saiz kecil?', 'Vous avez une petite taille ?'], ['Cantik sangat', 'Très joli']] },
 
+  { id: 'penang', titre: 'Penang, ta ville', emoji: '🏮',
+    coutume: { titre: 'La perle de l\'Orient', texte: "Penang (Pulau Pinang) c'est une île reliée par un pont et un ferry. Sa ville, George Town, est classée UNESCO : un mélange malais, chinois et indien. Tu y entendras beaucoup de hokkien et d'anglais, mais le malais marche partout. C'est LA capitale de la street food (char kuey teow, laksa, cendol), il y a du street art à chasser dans les ruelles, la plage de Batu Ferringhi et Penang Hill en funiculaire. Dans les temples et à la mosquée : épaules et genoux couverts." },
+    words: [['Bandar', 'Ville'], ['Jambatan', 'Pont'], ['Feri', 'Ferry'], ['Bukit', 'Colline'], ['Kuil', 'Temple'], ['Masjid', 'Mosquée'], ['Gerai', 'Stand de rue'], ['Lukisan dinding', 'Peinture murale'], ['Kopitiam', 'Café traditionnel'], ['Char kuey teow', 'Nouilles sautées de Penang'], ['Laksa', 'Soupe de nouilles épicée'], ['Cendol', 'Dessert glacé au coco']],
+    phrases: [['Saya tinggal di Pulau Pinang', "J'habite à Penang"], ['Jom pergi ke George Town', 'Allons à George Town'], ['Satu cendol tolong', "Un cendol s'il vous plaît"]] },
+
   { id: 'urgences', titre: 'Urgences & santé', emoji: '🚑',
     coutume: { titre: 'Le 999', texte: "Le numéro d'urgence en Malaisie c'est le 999 (le 112 marche aussi depuis un portable). Les pharmacies (farmasi) sont partout et les pharmaciens parlent souvent anglais. Et prends des cachets contre le mal de mer, je te connais 😘" },
     words: [['Tolong!', 'Au secours !'], ['Sakit', 'Malade / avoir mal'], ['Doktor', 'Médecin'], ['Hospital', 'Hôpital'], ['Ubat', 'Médicament'], ['Farmasi', 'Pharmacie'], ['Polis', 'Police'], ['Kecemasan', 'Urgence'], ['Sakit kepala', 'Mal de tête'], ['Sakit perut', 'Mal au ventre'], ['Mabuk laut', 'Mal de mer']],
@@ -76,7 +81,7 @@ export const PATH = [
   'salam', 'moi', 'nombres', { cp: 1, titre: 'Checkpoint 1' },
   'argent', 'resto', 'bouffe', { cp: 2, titre: 'Checkpoint 2' },
   'plage', 'mer', 'stage', { cp: 3, titre: 'Checkpoint 3' },
-  'directions', 'transports', 'marche', { cp: 4, titre: 'Checkpoint 4' },
+  'directions', 'transports', 'marche', 'penang', { cp: 4, titre: 'Checkpoint 4' },
   'urgences', 'coeur', { cp: 5, titre: 'Grand examen final' },
 ];
 

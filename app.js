@@ -117,7 +117,7 @@ function home() {
     <section class="tuiles">
       <div class="tuile"><svg viewBox="0 0 72 72" class="ring"><circle cx="36" cy="36" r="${R}"/><circle cx="36" cy="36" r="${R}" class="on" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg>
         <div><b>${xpJour}<small>/${OBJECTIF} XP</small></b><span>${pct >= 1 ? 'Objectif atteint 🎉' : 'Objectif du jour'}</span></div></div>
-      <div class="tuile flag"><b>${jours > 0 ? 'J-' + jours : '🇲🇾'}</b><span>${jours > 0 ? 'avant la Malaisie ✈️' : 'Tu y es ! Selamat datang'}</span></div>
+      <div class="tuile flag"><b>${jours > 0 ? 'J-' + jours : '🇲🇾'}</b><span>${jours > 0 ? 'avant Penang ✈️' : 'Tu es à Penang ! Selamat datang'}</span></div>
     </section>
     <button class="motjour" data-ms="${motMs}"><small>Mot du jour</small><b>${motMs}</b><span>${motFr}</span><i>🔊</i></button>
     <section class="voyage"><div class="sec-t"><h3>Ton voyage</h3><span>${titreRang}</span></div><div class="rail">${cartes}</div></section>
