@@ -1,5 +1,5 @@
 import { UNITS, PATH, MSG } from './data.js';
-import { buildQuestions, shuffle, rang, etoiles, slug, day, yesterday, loadState, acceptsAnswer } from './engine.js';
+import { buildQuestions, shuffle, rang, etoiles, slug, day, yesterday, loadState, acceptsAnswer, encodeProgress, decodeProgress, mergeProgress } from './engine.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app');
@@ -23,7 +23,8 @@ function once(button, action) {
 // ---------- sauvegarde ----------
 let stored;
 try { stored = localStorage.getItem('belajar'); } catch { /* stockage indisponible */ }
-const S = loadState(stored, Date.now(), PATH.map(keyOf));
+const KEYS = PATH.map(keyOf);
+const S = loadState(stored, Date.now(), KEYS);
 let storageWarned = false;
 const save = () => {
   try { localStorage.setItem('belajar', JSON.stringify(S)); }
@@ -128,7 +129,7 @@ function salut() {
   return h < 12 ? 'Selamat pagi' : h < 18 ? 'Selamat petang' : 'Selamat malam';
 }
 function topbar() {
-  return `<header class="top">
+  return `<header class="top"><button class="pill transfert" aria-label="Transférer ma progression vers un autre appareil">⇄</button>
     <span class="pill" aria-label="${S.streak} jours d'affilée">🔥 ${S.streak}</span><span class="pill gold" aria-label="${S.xp} XP">⭐ ${S.xp}</span></header>`;
 }
 const GRAD = [['#30b0c7', '#0a84ff'], ['#ff9f0a', '#ff375f'], ['#5e5ce6', '#bf5af2'], ['#34c759', '#30b0c7'],
@@ -202,6 +203,7 @@ function home() {
     start({ kind: 'practice', titre: 'Entraînement', qs: buildQuestions(us.flatMap(W), us.flatMap(P), 10, us.flatMap(W)) });
   };
   $('#lex').onclick = lexique;
+  $('.transfert').onclick = transfert;
   const c = app.querySelector('.carte.cur'), rail = $('.rail');
   if (c) rail.scrollLeft = c.offsetLeft - rail.offsetLeft - 20;
   ambiant();
@@ -249,6 +251,33 @@ function openStep(i) {
   const d = sheet(`<div class="coutume">${img('prof', 'av big')}<div><small>La coutume du jour</small><h2>${u.coutume.titre}</h2></div></div>
     <p>${u.coutume.texte}</p><button class="go">Apprendre « ${u.titre} » ${u.emoji}</button>`);
   once(d.querySelector('.go'), () => { d.close(); intro(u); });
+}
+
+// ---------- transfert téléphone <-> tablette ----------
+function transfert() {
+  const code = encodeProgress(S, KEYS);
+  const d = sheet(`<h2>Changer d'appareil</h2>
+    <p><b>Sur cet appareil :</b> envoie ton code à l'autre (AirDrop, Messages, Notes).<br><b>Sur l'autre :</b> touche ⇄ et colle-le ici. On garde le meilleur des deux, rien n'est perdu 💖</p>
+    <div class="code" aria-label="Ton code de progression">${code}</div>
+    <div class="code-actions">${navigator.share ? '<button class="go partager">Envoyer</button>' : ''}<button class="go copier">Copier</button></div>
+    <label class="coller-l" for="coller">Code reçu de l'autre appareil</label>
+    <input id="coller" class="coller" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="BM1-…">
+    <p class="erreur" role="alert" hidden></p>
+    <button class="go importer">Importer ma progression</button>`);
+  d.querySelector('.partager')?.addEventListener('click', () => navigator.share({ text: code }).catch(() => {}));
+  d.querySelector('.copier').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); toast('Code copié 📋'); }
+    catch {
+      const r = document.createRange(); r.selectNodeContents(d.querySelector('.code'));
+      getSelection().removeAllRanges(); getSelection().addRange(r); toast('Code sélectionné : copie-le');
+    }
+  };
+  d.querySelector('.importer').onclick = () => {
+    const recu = decodeProgress(d.querySelector('.coller').value, KEYS), err = d.querySelector('.erreur');
+    if (!recu) { err.hidden = false; err.textContent = 'Ce code ne marche pas : vérifie qu’il est complet.'; return; }
+    Object.assign(S, mergeProgress(S, recu, KEYS)); save();
+    d.close(); home(); toast('Progression transférée 🎉'); pluie(30);
+  };
 }
 
 // ---------- découverte des mots ----------

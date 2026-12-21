@@ -31,6 +31,33 @@ export function loadState(raw, now = Date.now(), keys = []) {
   return sanitizeState(value, now, keys);
 }
 
+// Transfert entre appareils sans serveur : un code court à copier ou partager.
+// shortcut: le code suit l'ordre de PATH (BM1) ; si le parcours change, passer à BM2 et convertir.
+const b36 = (n) => Math.max(0, Math.floor(n)).toString(36).toUpperCase();
+const cle = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1296, 7).toString(36).toUpperCase().padStart(2, '0');
+export function encodeProgress(s, keys) {
+  const corps = ['BM1', keys.map((k) => s.done[k] || 0).join(''), b36(s.xp), b36(s.streak), s.lastDay.replace(/-/g, '') || '0'].join('-');
+  return `${corps}-${cle(corps)}`;
+}
+export function decodeProgress(code, keys, now = Date.now()) {
+  const parts = String(code ?? '').toUpperCase().replace(/[^0-9A-Z-]/g, '').split('-');
+  if (parts.length !== 6 || parts[0] !== 'BM1' || cle(parts.slice(0, 5).join('-')) !== parts[5]) return null;
+  const [, stars, xp, streak, last] = parts;
+  if (stars.length !== keys.length || !/^[0-3]+$/.test(stars) || !/^[0-9A-Z]{1,10}$/.test(xp) || !/^[0-9A-Z]{1,6}$/.test(streak)) return null;
+  const done = {};
+  keys.forEach((k, i) => { if (+stars[i]) done[k] = +stars[i]; });
+  const lastDay = /^\d{8}$/.test(last) ? `${last.slice(0, 4)}-${last.slice(4, 6)}-${last.slice(6)}` : '';
+  return sanitizeState({ done, xp: parseInt(xp, 36), streak: parseInt(streak, 36), lastDay }, now, keys);
+}
+// Fusion : on garde le meilleur des deux appareils, rien n'est perdu.
+export function mergeProgress(a, b, keys, now = Date.now()) {
+  const done = { ...a.done };
+  for (const [k, v] of Object.entries(b.done)) done[k] = Math.max(done[k] || 0, v);
+  const recent = b.lastDay > a.lastDay ? b : a;
+  const streak = a.lastDay === b.lastDay ? Math.max(a.streak, b.streak) : recent.streak;
+  return sanitizeState({ ...a, done, xp: Math.max(a.xp, b.xp), streak, lastDay: recent.lastDay }, now, keys);
+}
+
 export const normalize = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const contains = (a, b) => (` ${a} `).includes(` ${b} `) || (` ${b} `).includes(` ${a} `);

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { UNITS, PATH } from './data.js';
 import { buildQuestions, rang, etoiles, slug, normalize, confusable, acceptedAnswers, acceptsAnswer,
-  loadState, sanitizeState, day, yesterday } from './engine.js';
+  loadState, sanitizeState, day, yesterday, encodeProgress, decodeProgress, mergeProgress } from './engine.js';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import vm from 'node:vm';
 
@@ -104,6 +104,20 @@ assert.equal(sanitizeState({ lastDay: '2026-12-22', streak: 3 }, now).streak, 0)
 assert.equal(sanitizeState({ jour: { d: '2026-12-21', xp: -20 } }, now).jour.xp, 0);
 
 
+// Transfert entre appareils
+const tel = sanitizeState({ done: { salam: 3, moi: 2, cp1: 1 }, xp: 450, streak: 4, lastDay: '2026-12-20' }, now, keys);
+const code = encodeProgress(tel, keys);
+assert.match(code, /^BM1-[0-3]+-[0-9A-Z]+-[0-9A-Z]+-\d{8}-[0-9A-Z]{2}$/);
+assert.deepEqual(decodeProgress(code, keys, now), { ...tel, jour: { d: '', xp: 0 } });
+assert.deepEqual(decodeProgress(`  ${code.toLowerCase()} \n`, keys, now).done, tel.done);
+assert.equal(decodeProgress(code.replace('BM1-3', 'BM1-2'), keys, now), null, 'faute de frappe détectée');
+for (const bad of ['', 'BM1', 'n importe quoi', code.slice(0, -1), null]) assert.equal(decodeProgress(bad, keys, now), null);
+assert.equal(decodeProgress(encodeProgress(sanitizeState({}, now, keys), keys), keys, now).xp, 0);
+const tab = sanitizeState({ done: { salam: 1, nombres: 3 }, xp: 300, streak: 9, lastDay: '2026-12-21', jour: { d: '2026-12-21', xp: 40 } }, now, keys);
+const fus = mergeProgress(tab, tel, keys, now);
+assert.deepEqual(fus.done, { salam: 3, moi: 2, nombres: 3, cp1: 1 });
+assert.equal(fus.xp, 450); assert.equal(fus.streak, 9); assert.equal(fus.lastDay, '2026-12-21'); assert.equal(fus.jour.xp, 40);
+
 // Vrais fuseaux : minuit à Penang et deux changements d'heure à Paris.
 const originalTZ = process.env.TZ;
 try { for (const [tz, cases] of [
@@ -127,4 +141,4 @@ const context = { self: {} }; vm.runInNewContext(readFileSync('audio/liste.js', 
 assert.deepEqual(Array.from(context.self.AUDIO).sort(), expectedAudio, 'catalogue audio périmé');
 assert.deepEqual(readdirSync('audio').filter((p) => p.endsWith('.mp3')).map((p) => `audio/${p}`).sort(), expectedAudio, 'clips orphelins');
 for (const p of expectedAudio) assert.ok(statSync(p).size > 0, 'audio vide : ' + p);
-console.log('OK —', UNITS.length, 'thèmes,', all.length, 'mots,', expectedAudio.length, 'clips ; dates, sauvegarde, variantes et checkpoints');
+console.log('OK —', UNITS.length, 'thèmes,', all.length, 'mots,', expectedAudio.length, 'clips ; dates, sauvegarde, transfert, variantes et checkpoints');

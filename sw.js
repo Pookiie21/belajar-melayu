@@ -1,6 +1,6 @@
 // Hors ligne : tout est mis en cache (utile en mer sans réseau). Changer V à chaque mise à jour.
 importScripts('audio/liste.js');
-const V = 'belajar-v9';
+const V = 'belajar-v10';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'data.js', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'audio/liste.js', ...self.AUDIO, ...['bravo', 'prof', 'bof', 'presque', 'langue', 'fier'].map((n) => `img/${n}.webp`)];

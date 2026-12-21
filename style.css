@@ -29,7 +29,17 @@ html { scroll-padding-bottom: 110px; }
 .top { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 0 8px; position: sticky; top: 0; z-index: 5;
   margin: 0 -20px; padding-inline: 20px; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
 .pill { background: var(--card); border-radius: 99px; padding: 8px 14px; font-weight: 600; font-size: 17px; box-shadow: var(--shadow); color: var(--orange); font-variant-numeric: tabular-nums; }
-.pill.gold { color: #c99700; } .pill.red, .red { color: var(--red); font-weight: 600; }
+.pill.gold { color: #c99700; }
+.transfert { margin-right: auto; color: var(--blue); font-size: 19px; min-width: 44px; min-height: 40px; }
+.code { font: 600 19px/1.4 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .5px; background: var(--card); border-radius: 14px;
+  padding: 14px 16px; margin: 12px 0; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; color: var(--label); }
+.code-actions { display: flex; gap: 10px; }
+.code-actions .go { flex: 1; }
+.coller-l { display: block; text-align: left; font-size: 14px; font-weight: 600; color: var(--label2); margin: 22px 4px 6px; text-transform: uppercase; letter-spacing: .3px; }
+.coller { width: 100%; min-height: 54px; border: 0; border-radius: 14px; padding: 0 16px; font: 600 18px ui-monospace, "SF Mono", Menlo, monospace; background: var(--card); color: var(--label); box-shadow: inset 0 0 0 1px var(--sep); }
+.coller:focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+.sheet .erreur { background: none; color: var(--red); padding: 6px 4px 0; margin: 0; font-size: 15px; }
+.importer { margin-top: 12px; } .pill.red, .red { color: var(--red); font-weight: 600; }
 
 /* avatars de Maxime */
 .av { display: inline-block; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none;
