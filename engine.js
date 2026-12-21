@@ -40,3 +40,6 @@ export const RANGS = [
 ];
 export const rang = (xp) => RANGS.filter(([s]) => xp >= s).pop();
 export const etoiles = (fautes) => (fautes === 0 ? 3 : fautes <= 2 ? 2 : 1);
+
+// nom du fichier audio d'un texte malais (même règle dans gen_audio.py via node)
+export const slug = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

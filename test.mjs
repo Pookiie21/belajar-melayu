@@ -1,7 +1,8 @@
 // node test.mjs : vérifie le contenu et le générateur de questions.
 import assert from 'node:assert/strict';
 import { UNITS, PATH } from './data.js';
-import { buildQuestions, rang, etoiles } from './engine.js';
+import { buildQuestions, rang, etoiles, slug } from './engine.js';
+import { existsSync } from 'node:fs';
 
 const all = UNITS.flatMap((u) => u.words);
 for (const u of UNITS) {
@@ -26,4 +27,5 @@ for (let run = 0; run < 200; run++) {
 }
 assert.equal(rang(0)[1].startsWith('Œuf'), true); assert.equal(rang(5000)[1].startsWith('Reine'), true);
 assert.deepEqual([etoiles(0), etoiles(2), etoiles(5)], [3, 2, 1]);
+for (const u of UNITS) for (const [ms] of [...u.words, ...u.phrases]) assert.ok(existsSync(`audio/${slug(ms)}.mp3`), 'audio manquant : ' + ms);
 console.log('OK —', UNITS.length, 'thèmes,', all.length, 'mots');

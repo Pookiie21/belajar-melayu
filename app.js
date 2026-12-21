@@ -1,5 +1,5 @@
 import { UNITS, PATH, MSG } from './data.js';
-import { buildQuestions, shuffle, rang, etoiles } from './engine.js';
+import { buildQuestions, shuffle, rang, etoiles, slug } from './engine.js';
 
 const $ = (s) => document.querySelector(s);
 const app = $('#app');
@@ -29,18 +29,18 @@ function bumpStreak() {
 const unlocked = (i) => PATH.slice(0, i).every((p) => S.done[keyOf(p)]);
 
 // ---------- voix + sons ----------
-let voice = null;
-const pickVoice = () => {
-  const v = speechSynthesis.getVoices();
-  voice = v.find((x) => /^ms/i.test(x.lang)) || v.find((x) => /^id/i.test(x.lang)) || null;
-};
-if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// voix neuronale pré-enregistrée (gen_audio.py), pas de synthèse robot du navigateur
+const player = new Audio();
+// clips préchargés en mémoire : Safari hors ligne lit mal l'audio servi par le service worker
+const blobs = {};
+UNITS.flatMap((u) => [...u.words, ...u.phrases]).forEach(([ms]) => {
+  const s = slug(ms);
+  fetch(`audio/${s}.mp3`).then((r) => r.blob()).then((b) => (blobs[s] = URL.createObjectURL(b))).catch(() => {});
+});
 function say(t) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(t.replace(/[?!]/g, ''));
-  u.lang = voice ? voice.lang : 'ms-MY'; if (voice) u.voice = voice; u.rate = 0.85;
-  speechSynthesis.speak(u);
+  const s = slug(t);
+  player.src = blobs[s] || `audio/${s}.mp3`;
+  player.play().catch(() => { /* iOS bloque avant le 1er toucher */ });
 }
 let ac;
 function bip(ok) {
@@ -161,7 +161,7 @@ function ask() {
   const m = $('.q');
   if (q.type === 'pairs') return pairs(q, m);
   if (q.type === 'order') return orderQ(q, m);
-  const mode = q.mode === 'listen' && !voice ? 'ms2fr' : q.mode;
+  const mode = q.mode;
   m.innerHTML = mode === 'listen'
     ? `<h2>Écoute et choisis</h2><button class="big-sound">🔊</button>`
     : mode === 'ms2fr'
