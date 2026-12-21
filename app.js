@@ -66,38 +66,73 @@ function topbar() {
     <span class="pill">🔥 ${S.streak}</span><span class="pill gold">⭐ ${S.xp}</span>
     <span class="pill red">❤️ ${S.hearts}</span></header>`;
 }
-const encouragements = ['Allez Anaïs ! 💪', 'Je suis fier de toi 🥹', 'Tu gères trop 🐢', 'Bientôt bilingue 😎', 'Encore un effort ❤️'];
+const GRAD = [['#30b0c7', '#0a84ff'], ['#ff9f0a', '#ff375f'], ['#5e5ce6', '#bf5af2'], ['#34c759', '#30b0c7'],
+  ['#ff375f', '#ff9f0a'], ['#ffb340', '#ff6b35'], ['#0a84ff', '#5ac8fa'], ['#0071a4', '#30b0c7'], ['#1f3a93', '#0a84ff'],
+  ['#32d74b', '#00a6a6'], ['#ffcc00', '#ff9500'], ['#bf5af2', '#ff375f'], ['#ff453a', '#c9184a'], ['#ff2d55', '#bf5af2']];
+const grad = (u) => { const [a, b] = GRAD[UNITS.indexOf(u) % GRAD.length]; return `linear-gradient(135deg, ${a}, ${b})`; };
+const BLAGUES = ['Allez, une petite leçon et je te laisse tranquille 😇', 'Le malais va pas s\'apprendre tout seul hein 👀',
+  'Si tu fais ta leçon, je fais la vaisselle (peut-être) 🧽', 'Les tortues t\'attendent 🐢', '5 minutes. Promis. Après t\'es libre.',
+  'Même Osman (la voix) croit en toi 🎙️', 'Je t\'ai vue scroller TikTok. Leçon. Maintenant. 😤'];
+const DEPART = new Date('2027-03-15T00:00:00');
+const OBJECTIF = 60; // XP par jour
 
 function home() {
   const [, titreRang] = rang(S.xp);
   const cur = PATH.findIndex((p, i) => unlocked(i) && !S.done[keyOf(p)]);
-  let nodes = '';
-  PATH.forEach((p, i) => {
-    const k = keyOf(p), done = S.done[k], open = unlocked(i), isCp = typeof p !== 'string';
-    const u = isCp ? null : unit(p);
-    const x = Math.round(Math.sin(i * 0.95) * 80);
-    const stars = done ? '<span class="stars">' + '★'.repeat(done) + '<i>' + '★'.repeat(3 - done) + '</i></span>' : '';
-    nodes += `<div class="step" style="--x:${x}px">
-      ${i === cur ? '<span class="ici">🐢 C\'est ici !</span>' : ''}
-      <button class="node ${isCp ? 'cp' : ''} ${done ? 'done' : ''} ${open ? '' : 'lock'} ${i === cur ? 'cur' : ''}" data-i="${i}" ${open ? '' : 'disabled'}>
-        <span>${open ? (isCp ? (p.cp === 5 ? '👑' : '⚓') : u.emoji) : '🔒'}</span></button>
-      <span class="lbl">${isCp ? p.titre : u.titre}</span>${stars}</div>`;
-    if (isCp) nodes += `<div class="cheer" style="--x:${-x}px">${img(['bravo', 'fier', 'langue', 'presque', 'prof'][p.cp - 1], 'av sm')}<span class="bulle">${encouragements[p.cp - 1]}</span></div>`;
-  });
+  const next = PATH[cur];
+  const jours = Math.ceil((DEPART - new Date()) / 864e5);
+  const xpJour = S.jour?.d === day() ? S.jour.xp : 0;
+  const pct = Math.min(1, xpJour / OBJECTIF), R = 30, C = 2 * Math.PI * R;
+  const vus = doneUnits().flatMap((u) => u.words);
+  const liste = vus.length ? vus : UNITS[0].words;
+  const [motMs, motFr] = liste[Math.floor(Date.now() / 864e5) % liste.length];
+
+  let hero;
+  if (!next) hero = `<button class="hero" style="--g:linear-gradient(135deg,#ff2d55,#bf5af2)" data-go="practice">
+      <div class="hero-txt"><small>Tout est fini 👑</small><h2>Reine de Malaisie</h2><p>Garde la forme avec un entraînement</p><span class="cta">S'entraîner</span></div>${'<img class="hero-me" src="img/fier.webp" alt="">'}</button>`;
+  else {
+    const isCp = typeof next !== 'string', u = isCp ? null : unit(next);
+    const n = PATH.slice(0, cur).filter((p) => typeof p === 'string').length + (isCp ? 0 : 1);
+    hero = `<button class="hero" style="--g:${isCp ? 'linear-gradient(135deg,#ff2d55,#ff9f0a)' : grad(u)}" data-i="${cur}">
+      <div class="hero-txt"><span class="hero-emoji">${isCp ? '⚓' : u.emoji}</span><br><small>${isCp ? 'Checkpoint ⚓' : `Thème ${n} sur ${UNITS.length}`}</small>
+      <h2>${isCp ? next.titre : u.titre}</h2><p>${isCp ? 'Révision de tout depuis le début' : u.words.length + ' mots · 1 coutume'}</p>
+      <span class="cta">${Object.keys(S.done).length ? 'Continuer' : 'Commencer'} ›</span></div>
+      <img class="hero-me" src="img/${pick(['bravo', 'fier', 'prof'])}.webp" alt=""></button>`;
+  }
+
+  const cartes = PATH.map((p, i) => {
+    const k = keyOf(p), done = S.done[k], open = unlocked(i), isCp = typeof p !== 'string', u = isCp ? null : unit(p);
+    const bg = !open ? '#d1d1d6' : isCp ? 'linear-gradient(135deg,#ff2d55,#ff9f0a)' : grad(u);
+    return `<button class="carte ${open ? '' : 'lock'} ${i === cur ? 'cur' : ''} ${isCp ? 'cp' : ''}" style="--g:${bg}" data-i="${i}" ${open ? '' : 'disabled'}>
+      <span class="c-emoji">${open ? (isCp ? (p.cp === 5 ? '👑' : '⚓') : u.emoji) : '🔒'}</span>
+      <b>${isCp ? p.titre : u.titre}</b>
+      <span class="c-bas">${done ? '★'.repeat(done) + '<i>' + '★'.repeat(3 - done) + '</i>' : i === cur ? 'À toi ! 🐢' : open ? '' : 'Verrouillé'}</span></button>`;
+  }).join('');
+
   app.innerHTML = `${topbar()}
-    <section class="hello">${img('prof', 'av big')}<div class="bulle">
-      <b>${salut()} Anaïs&nbsp;!</b><br>Prête pour ta leçon ? On part en Malaisie ensemble&nbsp;🌴
-      <small>${titreRang}</small></div></section>
-    <main class="path">${nodes}<div class="fin">🏝️</div></main>
+    <header class="titre"><small>${new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</small>
+      <h1>${salut()},<br>Anaïs ❤️</h1></header>
+    <div class="blague">${img('presque', 'av sm')}<span class="bulle">${pick(BLAGUES)}</span></div>
+    ${hero}
+    <section class="tuiles">
+      <div class="tuile"><svg viewBox="0 0 72 72" class="ring"><circle cx="36" cy="36" r="${R}"/><circle cx="36" cy="36" r="${R}" class="on" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg>
+        <div><b>${xpJour}<small>/${OBJECTIF} XP</small></b><span>${pct >= 1 ? 'Objectif atteint 🎉' : 'Objectif du jour'}</span></div></div>
+      <div class="tuile flag"><b>${jours > 0 ? 'J-' + jours : '🇲🇾'}</b><span>${jours > 0 ? 'avant la Malaisie ✈️' : 'Tu y es ! Selamat datang'}</span></div>
+    </section>
+    <button class="motjour" data-ms="${motMs}"><small>Mot du jour</small><b>${motMs}</b><span>${motFr}</span><i>🔊</i></button>
+    <section class="voyage"><div class="sec-t"><h3>Ton voyage</h3><span>${titreRang}</span></div><div class="rail">${cartes}</div></section>
     <nav class="dock"><button id="practice">💪 Entraînement</button><button id="lex">📖 Mes mots</button></nav>`;
-  app.querySelectorAll('.node').forEach((b) => (b.onclick = () => openStep(+b.dataset.i)));
+  app.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => openStep(+b.dataset.i)));
+  app.querySelector('[data-go]')?.addEventListener('click', () => $('#practice').click());
+  $('.motjour').onclick = (e) => say(e.currentTarget.dataset.ms);
   $('#practice').onclick = () => {
     const us = doneUnits();
     if (!us.length) return toast('Finis d\'abord ta première leçon 🐢');
     start({ kind: 'practice', titre: 'Entraînement', qs: buildQuestions(us.flatMap(W), us.flatMap(P), 10, us.flatMap(W)) });
   };
   $('#lex').onclick = lexique;
-  requestAnimationFrame(() => app.querySelector('.cur')?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  const c = app.querySelector('.carte.cur'), rail = $('.rail');
+  if (c) rail.scrollLeft = c.offsetLeft - rail.offsetLeft - 20;
 }
 const doneUnits = () => UNITS.filter((u) => S.done[u.id]);
 
@@ -250,6 +285,7 @@ function dead() {
 function finish() {
   const st = etoiles(L.fautes), prec = Math.round((L.total / (L.total + L.fautes)) * 100);
   S.xp += L.xp + 20; bumpStreak();
+  S.jour = { d: day(), xp: (S.jour?.d === day() ? S.jour.xp : 0) + L.xp + 20 };
   if (L.key) S.done[L.key] = Math.max(S.done[L.key] || 0, st);
   if (L.kind === 'practice') S.hearts = Math.min(MAXC, S.hearts + 1);
   save();
