@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 maquettes d'accueil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Permanent+Marker&family=Press+Start+2P&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; background: #2b2b30; font-family: Inter, system-ui, sans-serif; color: #fff; }
+h1 { text-align: center; font-size: 20px; margin: 24px 0 4px; } .sous { text-align: center; opacity: .6; margin: 0 0 20px; font-size: 14px; }
+.rang { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 28px 40px; justify-content: safe center; }
+.col { flex: none; scroll-snap-align: center; text-align: center; }
+.col h2 { font-size: 18px; margin: 0 0 12px; } .col h2 span { display: block; font-size: 13px; opacity: .6; font-weight: 500; margin-top: 4px; }
+.tel { width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative; text-align: left; box-shadow: 0 0 0 10px #111, 0 30px 60px rgba(0,0,0,.5); }
+@media (max-width: 460px) { .tel { width: calc(100vw - 56px); height: calc((100vw - 56px) * 2.16); } }
+.tel * { box-sizing: border-box; }
+
+/* ===== A. CARNET DE VOYAGE ===== */
+.carnet { background: #e9dcc3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); color: #3b2a1a; padding: 56px 22px 0; font-family: Caveat, cursive; }
+.carnet .entete { display: flex; justify-content: space-between; align-items: flex-start; }
+.carnet h3 { font-family: 'Permanent Marker', cursive; font-size: 34px; margin: 0; line-height: 1; transform: rotate(-2deg); }
+.carnet h3 small { display: block; font-family: Caveat; font-size: 22px; color: #a0522d; margin-top: 6px; }
+.carnet .billet { background: #fff8e8; border: 2px dashed #c08a5b; border-radius: 6px; padding: 6px 10px; transform: rotate(4deg); font-size: 20px; text-align: center; line-height: 1; box-shadow: 2px 3px 0 rgba(0,0,0,.1); }
+.carnet .billet b { display: block; font-family: 'Permanent Marker'; font-size: 26px; color: #c0392b; }
+.polar { position: relative; margin: 22px auto 0; width: 230px; background: #fff; padding: 10px 10px 40px; transform: rotate(-4deg); box-shadow: 4px 8px 16px rgba(60,40,10,.3); }
+.polar .ph { height: 190px; background: linear-gradient(#7fd3e0, #f6d6a0); overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.polar img { height: 110%; }
+.polar p { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; margin: 0; font-size: 24px; }
+.scotch { position: absolute; top: -12px; left: 50%; width: 90px; height: 26px; background: rgba(255,235,150,.75); transform: translateX(-50%) rotate(3deg); }
+.carnet .post { position: absolute; right: 18px; top: 250px; width: 120px; background: #ffe066; padding: 10px; font-size: 21px; line-height: 1.05; transform: rotate(6deg); box-shadow: 3px 5px 10px rgba(0,0,0,.2); }
+.carnet .bouton { display: block; margin: 26px auto 0; width: 260px; text-align: center; background: #c0392b; color: #fff8e8; font-family: 'Permanent Marker'; font-size: 22px; padding: 14px; border-radius: 4px; transform: rotate(-1deg); box-shadow: 3px 4px 0 #7a2318; }
+.carnet .route { font-size: 22px; margin: 22px 0 6px; }
+.tampons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tampon { aspect-ratio: 1; border: 3px solid currentColor; border-radius: 50%; display: grid; place-items: center; font-size: 26px; opacity: .85; position: relative; }
+.tampon:nth-child(odd) { transform: rotate(-12deg); } .tampon:nth-child(even) { transform: rotate(9deg); border-radius: 10px; }
+.tampon.t1 { color: #c0392b; } .tampon.t2 { color: #1f6f8b; } .tampon.t3 { color: #6a4c93; } .tampon.t4 { color: #2e8b57; }
+.tampon.vide { color: #b9a786; border-style: dashed; opacity: .6; font-size: 18px; }
+
+/* ===== B. ARCADE ===== */
+.arcade { background: radial-gradient(circle at 50% 0, #3a1c71 0, #120826 60%); font-family: 'Press Start 2P', monospace; color: #fff; padding: 56px 18px 0; image-rendering: pixelated; }
+.arcade::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 3px, rgba(0,0,0,.18) 3px 4px); pointer-events: none; }
+.arcade .hud { display: flex; justify-content: space-between; font-size: 11px; }
+.arcade .hud b { color: #ffe600; } .arcade .hp { color: #ff2e63; letter-spacing: 2px; }
+.arcade .logo { text-align: center; margin: 26px 0 6px; font-size: 22px; line-height: 1.4; color: #ffe600; text-shadow: 3px 3px 0 #ff2e63, 6px 6px 0 #08d9d6; }
+.arcade .logo small { display: block; font-size: 10px; color: #08d9d6; text-shadow: none; margin-top: 8px; }
+.boss { margin: 20px auto 0; width: 260px; border: 4px solid #08d9d6; background: #1d0f3d; box-shadow: 0 0 0 4px #120826, 0 0 24px #08d9d6; padding: 12px; display: flex; gap: 10px; align-items: center; }
+.boss .sprite { width: 86px; height: 86px; background: #ff2e63; flex: none; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+.boss .sprite img { height: 120%; filter: contrast(1.2) saturate(1.3); image-rendering: pixelated; }
+.boss p { font-size: 9px; line-height: 1.7; margin: 0; } .boss p b { color: #ffe600; }
+.arcade .start { display: block; margin: 22px auto 0; text-align: center; font-size: 14px; color: #120826; background: #ffe600; padding: 16px; width: 260px; box-shadow: 0 6px 0 #b8a400, 0 0 24px rgba(255,230,0,.5); animation: clig 1s steps(2) infinite; }
+@keyframes clig { 50% { opacity: .55; } }
+.monde { margin-top: 26px; font-size: 10px; color: #08d9d6; text-align: center; }
+.niveaux { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+.niv { aspect-ratio: 1; display: grid; place-items: center; font-size: 11px; background: #2a1659; border: 3px solid #4b2a99; }
+.niv.ok { background: #08d9d6; border-color: #fff; color: #120826; } .niv.cur { background: #ffe600; border-color: #fff; color: #120826; box-shadow: 0 0 16px #ffe600; }
+.niv.boss2 { background: #ff2e63; border-color: #fff; }
+.arcade .coin { text-align: center; font-size: 9px; margin-top: 22px; opacity: .7; }
+
+/* ===== C. MAGAZINE ===== */
+.mag { background: #f4efe6; color: #111; font-family: Inter, sans-serif; }
+.mag .cover { position: relative; height: 560px; background: #ff3d2e; overflow: hidden; }
+.mag .masthead { position: absolute; top: 46px; left: 0; right: 0; text-align: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 78px; letter-spacing: -3px; line-height: .8; color: #f4efe6; z-index: 0; }
+.mag .masthead small { display: block; font-family: Inter; font-size: 10px; letter-spacing: 4px; font-weight: 700; margin-top: 10px; }
+.mag .cover img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 78%; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,.3)); }
+.mag .titre-cv { position: absolute; z-index: 2; color: #fff; font-weight: 900; text-transform: uppercase; line-height: .95; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.mag .tc1 { left: 18px; top: 200px; font-size: 22px; width: 140px; } .mag .tc1 em { display: block; font-family: 'Playfair Display'; font-style: italic; text-transform: none; font-size: 15px; font-weight: 700; margin-top: 6px; }
+.mag .tc2 { right: 16px; top: 280px; font-size: 15px; width: 110px; text-align: right; }
+.mag .tc3 { left: 18px; bottom: 26px; font-size: 44px; font-family: 'Playfair Display'; text-transform: none; font-weight: 900; letter-spacing: -1px; width: 300px; }
+.mag .tc3 small { display: block; font-family: Inter; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.mag .num { position: absolute; z-index: 2; right: 16px; bottom: 30px; width: 74px; height: 74px; border-radius: 50%; background: #ffe600; color: #111; display: grid; place-items: center; text-align: center; font-weight: 900; font-size: 11px; line-height: 1.1; transform: rotate(12deg); }
+.mag .num b { font-size: 22px; display: block; }
+.mag .lire { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 18px 20px; background: #111; color: #f4efe6; font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.mag .som { padding: 16px 20px; }
+.mag .som h4 { font-family: 'Playfair Display'; font-style: italic; font-size: 26px; margin: 0 0 8px; }
+.mag .ligne { display: flex; gap: 12px; align-items: baseline; border-top: 1px solid #111; padding: 10px 0; font-size: 16px; font-weight: 700; }
+.mag .ligne span { font-family: 'Playfair Display'; font-size: 26px; font-weight: 900; width: 34px; } .mag .ligne i { margin-left: auto; font-style: normal; font-weight: 500; font-size: 13px; color: #ff3d2e; }
+.mag .ligne.off { opacity: .35; }
+</style></head><body>
+<h1>3 maquettes d'accueil</h1><p class="sous">Fais défiler sur le côté 👉 et dis-moi laquelle (ou un mélange)</p>
+<div class="rang">
+
+<div class="col"><h2>A · Carnet de voyage<span>scrapbook, Polaroïds, tampons de passeport</span></h2>
+<div class="tel carnet">
+  <div class="entete"><h3>Le carnet<br>d'Anaïs<small>Paris → Kuala Lumpur</small></h3><div class="billet">départ<b>J-84</b>✈︎</div></div>
+  <div class="polar"><span class="scotch"></span><div class="ph"><img src="img/fier.webp" alt=""></div><p>ton prof préféré 😎</p></div>
+  <div class="post">Aujourd'hui :<br>« Au restaurant » 🍜<br>— Max</div>
+  <span class="bouton">Ouvrir la leçon →</span>
+  <div class="route">Mes tampons · 5/14</div>
+  <div class="tampons"><span class="tampon t1">👋</span><span class="tampon t2">🙋‍♀️</span><span class="tampon t3">🔢</span><span class="tampon t4">💸</span><span class="tampon vide">🍜</span><span class="tampon vide">?</span><span class="tampon vide">?</span><span class="tampon vide">?</span></div>
+</div></div>
+
+<div class="col"><h2>B · Arcade rétro<span>néons, pixels, toi en boss de jeu vidéo</span></h2>
+<div class="tel arcade">
+  <div class="hud"><span>SCORE <b>00420</b></span><span class="hp">♥♥♥♥♥</span><span>🔥x4</span></div>
+  <div class="logo">BELAJAR<br>MELAYU<small>ANAÏS · LVL 3 · TORTUE NAGEUSE</small></div>
+  <div class="boss"><span class="sprite"><img src="img/langue.webp" alt=""></span><p><b>COACH MAX :</b><br>"T'AS 84 JOURS POUR ME BATTRE. GO GO GO !"</p></div>
+  <span class="start">▶ PRESS START</span>
+  <div class="monde">— MONDE 2 : LA BOUFFE —</div>
+  <div class="niveaux"><span class="niv ok">1</span><span class="niv ok">2</span><span class="niv ok">3</span><span class="niv boss2 ok">⚓</span><span class="niv ok">4</span><span class="niv cur">5</span><span class="niv">6</span><span class="niv">7</span><span class="niv">⚓</span><span class="niv">8</span></div>
+  <div class="coin">INSERT COIN ❤ 60 XP/JOUR</div>
+</div></div>
+
+<div class="col"><h2>C · Couverture de magazine<span>éditorial, gros titres drôles, sommaire</span></h2>
+<div class="tel mag">
+  <div class="cover">
+    <div class="masthead">BELAJAR<small>LE MAGAZINE D'ANAÏS · Nº 05</small></div>
+    <img src="img/bravo.webp" alt="">
+    <div class="titre-cv tc1">Il dit « sedap » à tout<em>notre enquête exclusive</em></div>
+    <div class="titre-cv tc2">Le mot du jour : KAD 🔊</div>
+    <div class="titre-cv tc3"><small>Ce mois-ci</small>Au restaurant</div>
+    <div class="num"><div><b>J-84</b>avant le départ</div></div>
+  </div>
+  <div class="lire">Lire le numéro <span>→</span></div>
+  <div class="som"><h4>Au sommaire</h4>
+    <div class="ligne"><span>04</span>L'argent<i>★★★</i></div>
+    <div class="ligne"><span>05</span>Au restaurant<i>À lire</i></div>
+    <div class="ligne off"><span>06</span>La nourriture<i>bientôt</i></div>
+  </div>
+</div></div>
+
+</div></body></html>
