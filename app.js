@@ -86,7 +86,7 @@ function home() {
   });
   app.innerHTML = `${topbar()}
     <section class="hello">${img('prof', 'av big')}<div class="bulle">
-      <b>${salut()} Anaïs !</b><br>Prête pour ta leçon ? On part en Malaisie ensemble 🌴
+      <b>${salut()} Anaïs&nbsp;!</b><br>Prête pour ta leçon ? On part en Malaisie ensemble&nbsp;🌴
       <small>${titreRang}</small></div></section>
     <main class="path">${nodes}<div class="fin">🏝️</div></main>
     <nav class="dock"><button id="practice">💪 Entraînement</button><button id="lex">📖 Mes mots</button></nav>`;
